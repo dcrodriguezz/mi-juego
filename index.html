@@ -1,1027 +1,185 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pasillo - Interactivo (Manicomio)</title>
-<style>
-  :root{
-    --accent: #00c7a2;
-    --accent-2: #00c7a2;
-    --accent-3: #00c7a2;
-    --accent-4: #00c7a2;
-    --panel: rgba(10,10,10,0.75);
-    --glass: rgba(255,255,255,0.06);
-    --txt: #eaf6f3;
-    --card-bg: rgba(255,255,255,0.92);
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%; margin:0; font-family:Inter,system-ui,Arial}
-  body{ 
-    
-    
-  .large-image-section {
-    width: 100%;
-    padding: 20px;
-    margin-top: 20px;
-  }
-
-  .large-image-container {
-    width: 50%;
-    max-width: 750px;
-    margin: 0 auto;
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    border-radius: 15px;
-    overflow: hidden;
-    position: relative;
-    padding: 0;
-    font-size: 0;
-    line-height: 0;
-  }
-
-  #largeImage {
-    width: 100%;
-    height: 100%;
-    display: block;
-    position: relative;
-    z-index: 1;
-    object-fit: cover;
-    margin: 0;
-    padding: 0;
-    transition: transform .32s ease; /* suaviza el escalado al hacer hover */
-    transform-origin: center center;
-  }
-
-  /* Al pasar el ratón sobre la imagen del manicomio, la hacemos crecer */
-  #largeImage:hover{
-    transform: scale(1.20);
-    cursor: pointer;
-  }
-
-  .large-image-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('images/fondo abajo.png');
-    background-size: cover;
-    background-position: center;
-    background-position: center;
-    z-index: 0;
-    object-fit: cover;
-  }
-    min-height: 100vh;
-
- 
-  .large-title { text-align: center; margin: 12px 0; }
-  .large-title h1 { margin: 0; font-size: 24px; color: var(--txt); }
-  .person-location {
-    width: 100%;
-    max-width: var(--person-card-max-width);
-    min-height: var(--person-card-min-height);
-    background: #fff;
-    color: #111;
-    padding: var(--person-card-padding);
-    padding-right: calc(var(--person-card-padding) + var(--person-button-space));
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    text-align: left;
-    box-sizing: border-box;
-    margin-left: 0;
-    position: relative;
-  }
-
-  .person-card {
-    width: 100%;
-    height: 60px;
-    gap: 12px;
-    max-width: var(--person-card-max-width);
-    min-height: var(--person-card-min-height);
-    background: #fff;
-    color: #111;
-  padding: var(--person-card-padding);
-  border-left: #d8d2d2 10px solid;
-  padding: 10px;
-  
-  padding-right: calc(var(--person-card-padding) + var(--person-button-space));
- 
-  padding-left: calc(var(--person-card-padding) + 8px);
-  padding-left: calc(var(--person-card-padding) + 8px);
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    text-align: left;
-    box-sizing: border-box;
-    margin-left: auto;
-    position: relative;
-    padding-right: 100px;
-  }
-
-  .person-card h4 { margin: 0 0 6px 0; font-size: var(--person-title-size); text-align: left; }
-  .person-card p { margin: 0; font-size: var(--person-text-size); color: #333; text-align: left; }
-
-  
-  .person-preview-btn {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 8px 10px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 600;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-  }
-
-  .person-preview-btn:hover{ filter: brightness(0.95); }
-
-
-  .person-preview{
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 360px;
-    height: 360px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    pointer-events: none;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity .18s ease, visibility .18s ease;
-  }
-
-  .person-preview.visible{ visibility: visible; opacity: 1; }
-
-  .person-preview img{ max-width:100%; max-height:100%; display:block; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.4);} 
-    background-image: url('images/fondo arriba.png');
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-position: top;
-    font-family: 'Poppins', sans-serif;
-    color: white;
-    overflow-x: hidden;
-    background-color: #000000;
-  }
-    
-    :root{ --header-offset: 360px; }
-
-    body{
-      min-height: 100vh;
-      background-repeat: no-repeat;
-      background-size: cover; 
-      background-position: top center; 
-      font-family: 'Poppins', sans-serif;
-      color: white;
-      overflow-x: hidden;
-      background-color: #0a0a0a;
-      position: relative;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url('images/fondo arriba.png') no-repeat top center / cover;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-  .wrap{
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 18px;
-  }
-    .wrap{
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 18px;
-
-      padding-top: var(--header-offset);
-    }
-
-  header{ text-align:center; margin-bottom:18px }
-  header h1{ font-size:32px; margin-bottom:6px }
-  header p{ opacity:.8; margin-top:0 }
-
-  .expander {
-    width: calc(100% - 10px);
-    margin: 18px auto;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    cursor:pointer;
-    position:relative;
-    user-select:none;
-  }
-  .expander .tab {
-    width:64px; height:64px;
-    background:var(--panel);
-    border-left:6px solid var(--accent);
-    border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.6);
-    transition: transform .25s;
-    flex-shrink:0;
-  }
-  .expander .tab svg{ fill:#fff; width:22px; height:22px }
-  .expander .line {
-    flex:1;
-    height:64px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    border-radius:8px;
-    display:flex;
-    align-items:center;
-    padding:12px;
-    color:var(--txt);
-    transition: all .36s cubic-bezier(.2,.9,.3,1);
-    overflow:hidden;
-    position:relative;
-  }
-  .expander .line .preview{
-    opacity:.85;
-    transition: opacity .3s;
-  }
-  .expander.open .tab{ transform: translateX(8px) rotate(0deg) }
-  .expander.open .line{ background: rgba(0,0,0,0.6); min-height:120px }
-  .expander .line .content{
-    max-height:0;
-    opacity:0;
-    transform:translateY(8px);
-    transition: all .36s;
-  }
-  .expander.open .line .content{
-    max-height:600px;
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  .center {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    margin: 6px 0;
-  }
-  .nav-arrow {
-    width:50px; height:50px;
-    background:var(--glass);
-    display:flex; align-items:center; justify-content:center;
-    border-radius:8px;
-    cursor:pointer;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.6);
-    flex-shrink:0;
-  }
-  .nav-arrow svg{ width:22px; height:22px; fill:#fff }
-
-  .hero {
-    width: 360px;
-    height: 360px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
-    border-radius:10px;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    border: 6px solid rgba(0,0,0,0.25);
-    position:relative;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -6px;
-    left: -6px;
-    right: -6px;
-    bottom: -6px;
-    background: conic-gradient(
-      from 0deg,
-      rgba(255, 255, 255, 0.8),
-      rgba(255, 255, 255, 0.4),
-      rgba(255, 255, 255, 0.8),
-      rgba(255, 255, 255, 0)
-    );
-    border-radius: 10px;
-    animation: rotateBorder 3s linear infinite;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  @keyframes rotateBorder {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .hero img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition: transform .45s ease, opacity .35s ease;
-    display:block;
-    position: relative;
-    z-index: 1;
-  }
-  .hero .badge {
-    position:absolute; left:14px; bottom:14px;
-    background: rgba(0,0,0,0.5);
-    padding:8px 12px; border-radius:8px;
-    border-left:6px solid var(--accent);
-    font-weight:700; font-size:13px;
-  }
-
-  .detail {
-    width:100%;
-    max-width:760px;
-    margin-top:10px;
-    display:flex;
-    justify-content:center;
-  }
-  .detail-box {
-    width:100%;
-    max-width:720px;
-    background: rgba(255,255,255,0.04);
-    border-radius:8px;
-    padding:14px 16px;
-    border-left:6px solid rgba(0,0,0,0.04);
-    overflow:hidden;
-    transform-origin:top;
-    transition: all .35s ease;
-    max-height:0;
-    opacity:0;
-  }
-  .detail-box.show{ max-height:400px; opacity:1; }
-
-  .cards-section {
-    padding: 0 10px;
-    margin: 0 -30px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cards-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255, 255, 255, 0.034);
-    backdrop-filter: brightness(0.8);
-    -webkit-backdrop-filter: brightness(1.06);
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .cards-section::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('images/fondo\ abajo.mp4') no-repeat center;
-    background-size: cover;
-    z-index: -1;
-  }
-
-  .grid-desc{
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 28px;
-    width: 100%;
-    height: 2100px;
-  }
-
-  .desc-card[data-key="origen"],
-  .desc-card[data-key="historia"] {
-    margin-right: auto;
-    margin-left: 20px;
-    width: 55%;
-  }
-
-  .desc-card[data-key="habilidades"],
-  .desc-card[data-key="curiosidades"] {
-    margin-left: auto;
-    margin-right: 20px;
-    width: 55%;
-  }
-  
-  .desc-card{
-    background-color: var(--card-bg); 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius:10px;
-    padding:10px;
-    color:#111;
-    min-height:100px;
-    display:flex; flex-direction:column; justify-content:center;
-    align-items:flex-start;
-    font-weight:700;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    transition: transform .28s ease, box-shadow .28s ease, border-color .28s;
-    border-left:10px solid rgba(0,0,0,0.06);
-    cursor:pointer;
-    position: relative;
-    overflow: hidden;
-  }
-
-
-  .desc-card p{ margin:6px 0 0; font-weight:500; opacity:.95; max-height:120px; overflow:hidden }
-  .desc-card:hover{ transform: translateY(-8px); box-shadow: 0 22px 40px rgba(0,0,0,0.6) }
-  .desc-card.color-1:hover{ background-color: var(--accent); color:#fff }
-  .desc-card.color-2:hover{ background-color: var(--accent-2); color:#fff }
-  .desc-card.color-3:hover{ background-color: var(--accent-3); color:#111 }
-  .desc-card.color-4:hover{ background-color: var(--accent-4); color:#fff }
-  
-  .more-section{
-    margin-top: 18px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:12px;
-    z-index:2;
-  }
-  .more-title{
-    font-size:28px;
-    font-weight:800;
-    color: #fff;
-    text-transform: none;
-    margin: 0;
-    letter-spacing: 0.2px;
-  }
-  .more-btn{
-    background: #ffffff;
-    color: #0b0b0b;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-weight:700;
-    cursor: pointer;
-    transition: background .18s ease, color .18s ease, transform .08s ease;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.28);
-  }
-  .more-btn:hover,
-  .more-btn:focus{
-    background: var(--accent);
-    color: #fff;
-    transform: translateY(-2px);
-    outline: none;
-  }
-
-  /* Character Carousel Styles */
-  .character-carousel {
-    margin-top: 40px;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 15px;
-  }
-
-  .carousel-title {
-    text-align: center;
-    color: white;
-    margin-bottom: 20px;
-    font-size: 24px;
-  }
-
-  .carousel-container {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    position: relative;
-  }
-
-  .carousel-content {
-    overflow: hidden;
-    width: 100%;
-    padding: 10px 0;
-  }
-
-  .carousel-track {
-    display: flex;
-    transition: transform 0.5s ease;
-    gap: 20px;
-  }
-
-  .carousel-item {
-    flex: 0 0 200px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.3s ease, filter 0.3s ease;
-    position: relative;
-  }
-
-  .carousel-item img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 3px solid transparent;
-    transition: border-color 0.3s ease;
-    position: relative;
-    z-index: 2;
-  }
-
-  /* Light rays animation */
-  .carousel-item::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 220px;
-    height: 220px;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      rgba(0, 199, 162, 0.6) 10deg,
-      transparent 25deg,
-      transparent 60deg,
-      rgba(0, 199, 162, 0.5) 70deg,
-      transparent 85deg,
-      transparent 120deg,
-      rgba(0, 199, 162, 0.6) 130deg,
-      transparent 145deg,
-      transparent 180deg,
-      rgba(0, 199, 162, 0.5) 190deg,
-      transparent 205deg,
-      transparent 240deg,
-      rgba(0, 199, 162, 0.6) 250deg,
-      transparent 265deg,
-      rgba(0, 199, 162, 0) 360deg
-    );
-    border-radius: 50%;
-    animation: rotateRays 8s linear infinite;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  @keyframes rotateRays {
-    from {
-      transform: translate(-50%, -50%) rotate(0deg);
-    }
-    to {
-      transform: translate(-50%, -50%) rotate(360deg);
-    }
-  }
-
-  .carousel-item:hover::before {
-    animation: rotateRays 4s linear infinite;
-  }
-
-  .carousel-item:hover {
-    transform: translateY(-5px);
-  }
-
-  .carousel-item:hover img {
-    border-color: var(--accent);
-  }
-
-  .character-name {
-    display: block;
-    margin-top: 10px;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-  }
-
-  .carousel-arrow {
-    background: var(--glass);
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-
-  .carousel-arrow:hover {
-    background: var(--accent);
-  }
-
-  .carousel-arrow svg {
-    width: 24px;
-    height: 24px;
-    fill: white;
-  }
-
-  .carousel-item.active img {
-    border-color: var(--accent);
-    filter: brightness(1.2);
-  }
-
-  .select-character-btn {
-    display: block;
-    width: 200px;
-    margin: 20px auto 0;
-    padding: 12px 24px;
-    background-color: #2ecc71;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
-  }
-
-  .select-character-btn:hover {
-    background-color: #27ae60;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(46, 204, 113, 0.3);
-  }
-</style>
+  <meta charset="UTF-8" />
+  <title>Juego de Milan</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.js"></script>
 </head>
 <body>
-  
-  <audio id="bgAudio" src="images/676584__zhr__horror-background-3.wav" loop></audio>
-  <video autoplay muted loop playsinline style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
-    <source src="images/fondo arriba-vmake.mp4" type="video/mp4">
-  </video>
-  <div class="wrap">
-    <header>
-      <h1>El Eco del Manicomio</h1>
-      <p>Historias cruzadas entre las sombras del sanatorio.</p>
-    </header>
-
-    <div class="expander" id="exp1">
-      <div class="tab">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-      </div>
-      <div class="line">
-        <div class="preview"><strong>Introducción</strong> — Haz clic aqui</div>
-        <div class="content">
-          <p>El viejo manicomio lleva años abandonado, pero algo sigue vivo entre sus muros. Cuatro almas se encuentran por diferentes motivos, todas unidas por los ecos de los experimentos que allí se llevaron a cabo.</p>
-        </div>
-      </div>
-    </div>
-
-    <section class="center">
-      <div class="nav-arrow" id="prev">
-        <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-      </div>
-      <div class="hero" id="hero">
-        <img id="heroImg" src="https://picsum.photos/id/1011/800/800" alt="Imagen personaje">
-        <div class="badge" id="heroName">Jhon</div>
-      </div>
-      <div class="nav-arrow" id="next">
-        <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
-      </div>
-    </section>
-
-    <div class="expander" id="exp2">
-      <div class="tab">
-        <svg viewBox="0 0 24 24"><path d="M12 4l-8 8 8 8 8-8z"/></svg>
-      </div>
-      <div class="line">
-        <div class="preview"><strong>Relato oculto</strong> — pulsa aqui.</div>
-        <div class="content">
-          <p id="exp2Content">...</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="detail">
-      <div class="detail-box" id="detailBox"><p id="detailText"></p></div>
-    </div>
-
-    <div class="cards-section">
-      <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
-        <source src="images/fondo abajo-vmake.mp4" type="video/mp4">
-      </video>
-      <div class="grid-desc" id="grid">
-        <div class="desc-card color-1" data-key="origen">
-          <div>Origen</div>
-          <p class="small"></p>
-        </div>
-        <div class="desc-card color-3" data-key="historia">
-          <div>Historia</div>
-          <p class="small"></p>
-        </div>
-        <div class="desc-card color-2" data-key="habilidades">
-          <div>Habilidades</div>
-          <p class="small"></p>
-        </div>
-        <div class="desc-card color-4" data-key="curiosidades">
-          <div>Curiosidades</div>
-          <p class="small"></p>
-        </div>
-  <div class="large-title"> <h1>lugar: Asilo markan</h1></div>
-          <div class="large-image-section">
-            <div class="large-image-container">
-              <img src="images/manicomio.jpg" alt="Imagen destacada" id="largeImage">
-            </div>
-          </div>
-          <div class="personas-info">
-            <h3>Donde va a estar cada personaje ?</h3>
-
-            <div class="person-cards" style="display: flex; flex-direction: column; gap: 20px;">
-              <div class="person-card">
-                <h4>Jhon</h4>
-                <p>En la entrada principal del asilo markan donde espera ser atendido</p>
-                <button class="person-preview-btn" data-img="images/jhon-entrada.jpg" aria-label="Vista previa Jhon">Ver</button>
-              </div>
-              <div class="person-card">
-                <h4>Marcus</h4>
-                <p>Dentro del asilo, en un pasillo lleno de puertas que llevan a salas oscuras</p>
-                <button class="person-preview-btn" data-img="images/marcus-puertas.webp" aria-label="Vista previa Marcus">Ver</button>
-              </div>
-              <div class="person-card">
-                <h4>Thomas</h4>
-                <p>Afuera del asilo, escondido en unos arbustos cercanos observando una habitacion</p>
-                <button class="person-preview-btn" data-img="images/thomas-ventana.png" aria-label="Vista previa Thomas">Ver</button>
-              </div>
-              <div class="person-card">
-                <h4>Laila</h4>
-                <p>En una habitación del hospital donde hay una camilla con un hombre vendado</p>
-                <button class="person-preview-btn" data-img="images/laila-vendas.webp" aria-label="Vista previa Laila">Ver</button>
-              </div>
-            </div>
-
-            <div class="more-section" role="region" aria-labelledby="moreTitle">
-              <h2 id="moreTitle" class="more-title">Saber más</h2>
-              <button id="moreBtn" class="more-btn" type="button" aria-live="polite">Saber más</button>
-            </div>
-
-          
-            <div class="character-carousel" id="characterCarousel">
-              <h2 class="carousel-title">Selecciona un Personaje</h2>
-              <div class="carousel-container">
-                <button class="carousel-arrow carousel-prev" aria-label="Personaje anterior">
-                  <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-                </button>
-                <div class="carousel-content">
-                  <div class="carousel-track">
-                    <div class="carousel-item" data-character="0">
-                      <img src="images/jhon-normall.webp" alt="Jhon">
-                      <span class="character-name">Jhon</span>
-                    </div>
-                    <div class="carousel-item" data-character="1">
-                      <img src="images/marcus normall.webp" alt="Marcus">
-                      <span class="character-name">Marcus</span>
-                    </div>
-                    <div class="carousel-item" data-character="2">
-                      <img src="images/thomas-normal.webp" alt="Thomas">
-                      <span class="character-name">Thomas</span>
-                    </div>
-                    <div class="carousel-item" data-character="3">
-                      <img src="images/laila-normal.webp" alt="Laila">
-                      <span class="character-name">Laila</span>
-                    </div>
-                  </div>
-                </div>
-                <button class="carousel-arrow carousel-next" aria-label="Siguiente personaje">
-                  <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
-                </button>
-              </div>
-              <button class="select-character-btn" id="selectCharacterBtn">
-                Seleccionar Personaje
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-  
-    
-    <div id="personPreview" class="person-preview" aria-hidden="true">
-      <img id="personPreviewImg" src="" alt="Vista previa" />
-    </div>
-
   <script>
-const personajes = [
-  {
-    nombre: "Jhon",
-    img: "images/jhon-normall.webp", 
-    origen: "Jhon llegó al manicomio buscando respuestas. Su hermano fue internado allí hace tres años y jamás volvió a salir.",
-    historia: "Cada pasillo que recorre lo acerca más a la locura. Escucha susurros que repiten el nombre de su hermano, como si aún estuviera en alguna celda.",
-    habilidades: "Persistencia, valentía y un fuerte instinto de protección.",
-    curiosidades: "Conserva una foto de su hermano, aunque el rostro está borroso por la humedad del tiempo."
-  },
-  {
-    nombre: "Marcus",
-    img: "images/marcus normall.webp", 
-    origen: "Marcus fue uno de los pacientes sometidos a los experimentos más crueles del lugar.",
-    historia: "Después de años de tortura, logró escapar de su celda. Los recuerdos lo atormentan, pero también lo mantienen con vida.",
-    habilidades: "Conoce cada rincón del manicomio y puede moverse en silencio absoluto.",
-    curiosidades: "Lleva consigo un trozo oxidado de metal, su única herramienta de defensa y memoria de su cautiverio."
-  },
-  {
-    nombre: "Thomas",
-    img: "images/thomas-normal.webp", 
-    origen: "Investigador privado que seguía las pistas de desapariciones vinculadas al sanatorio.",
-    historia: "Decidió entrar al manicomio para documentar la verdad, pero lo que encontró superó toda lógica humana.",
-    habilidades: "Observador, racional y hábil para descifrar documentos antiguos.",
-    curiosidades: "Guarda un diario donde anota cada fenómeno inexplicable que presenció."
-  },
-  {
-    nombre: "Laila",
-    img: "images/laila-normal.webp", 
-    origen: "Enfermera que trabajó bajo órdenes inhumanas. Cansada del horror, planea su huida.",
-    historia: "Fue testigo de los peores actos y de cómo los médicos perdieron su humanidad. Ahora busca redención escapando del infierno que ayudó a sostener.",
-    habilidades: "Conocimiento médico, discreción y coraje.",
-    curiosidades: "Cada noche escucha las voces de los pacientes que no logró salvar."
-  }
-];
+    const config = {
+      type: Phaser.AUTO,
+      width: 1024,  // ancho del mapa (dos habitaciones lado a lado)
+      height: 768,  // alto del mapa (dos habitaciones arriba y abajo)
+      physics: {
+        default: 'arcade',
+        arcade: {
+          debug: false
+        }
+      },
+      scene: {
+        preload: preload,
+        create: create,
+        update: update
+      }
+    };
 
-const heroImg = document.getElementById('heroImg');
-const heroName = document.getElementById('heroName');
-const prev = document.getElementById('prev');
-const next = document.getElementById('next');
-const exp1 = document.getElementById('exp1');
-const exp2 = document.getElementById('exp2');
-const detailBox = document.getElementById('detailBox');
-const detailText = document.getElementById('detailText');
-const exp2Content = document.getElementById('exp2Content');
-const descCards = document.querySelectorAll('.desc-card');
-let idx = 0;
+    const game = new Phaser.Game(config);
 
-function updateUI(animate = true){
-  const p = personajes[idx];
-  heroName.textContent = p.nombre;
-  heroImg.style.opacity = 0;
-  heroImg.style.transform = 'scale(0.99)';
-  setTimeout(()=> {
-    heroImg.src = p.img;
-    heroImg.alt = p.nombre;
-    exp2Content.textContent = p.historia;
-    detailText.textContent = p.origen + " — " + p.habilidades;
-    descCards.forEach(card=>{
-      const key = card.dataset.key;
-      card.querySelector('p').textContent = p[key];
-    });
-    heroImg.onload = ()=> {
-      heroImg.style.opacity = 1;
-      heroImg.style.transform = 'scale(1)';
+    let player, cursors, sombra;
+    let globos, objetos;
+    let scoreText, timerText;
+    let globosRecogidos = 0;
+    let objetosRecogidos = 0;
+    let tiempoRestante = 25;
+    let gameOver = false;
+
+    function preload() {
+      // Aquí deberías cargar tus imágenes
+      this.load.image('mapa', 'img/mapa.png'); // tu imagen del mapa
+      this.load.image('globo', 'img/globo.png');
+      this.load.image('mesa', 'img/mesa.png');
+      this.load.image('objeto', 'img/gorro.png');
+      this.load.image('sombra', 'img/sombra.png');
+      this.load.spritesheet('milan', 'img/milan.png', { frameWidth: 500, frameHeight: 100 });
     }
-  }, 200);
-}
 
-prev.addEventListener('click', ()=> { idx = (idx - 1 + personajes.length) % personajes.length; updateUI(); });
-next.addEventListener('click', ()=> { idx = (idx + 1) % personajes.length; updateUI(); });
+    function create() {
+      // Fondo grande con las 4 habitaciones
+      this.add.image(512, 384, 'mapa').setScale(1);
 
-[exp1, exp2].forEach(exp => {
-  exp.addEventListener('click', ()=> {
-    const isOpen = exp.classList.toggle('open');
-    if(exp.id === 'exp2'){
-      if(isOpen) detailBox.classList.add('show'); else detailBox.classList.remove('show');
+      // Jugador
+      player = this.physics.add.sprite(100, 400, 'milan').setScale(0.5); // Milan más pequeño
+      player.setCollideWorldBounds(true);
+
+      // Sombra
+      sombra = this.physics.add.sprite(800, 600, 'sombra').setScale(0.4); // Sombra más pequeña
+      sombra.setCollideWorldBounds(true);
+      sombra.setVelocity(150, 150);
+      sombra.setBounce(1, 1);
+
+      // Globos (5 en total)
+      globos = this.physics.add.group();
+      let posicionesGlobos = [
+        { x: 250, y: 200 },
+        { x: 700, y: 150 },
+        { x: 200, y: 550 },
+        { x: 800, y: 500 },
+        { x: 500, y: 350 }
+      ];
+      posicionesGlobos.forEach(pos => globos.create(pos.x, pos.y, 'globo').setScale(0.5)); // Globos más pequeños
+
+      // Objetos secundarios (8 en total)
+      objetos = this.physics.add.group();
+      let posicionesObjetos = [
+        { x: 100, y: 100 },
+        { x: 400, y: 250 },
+        { x: 600, y: 250 },
+        { x: 900, y: 250 },
+        { x: 150, y: 700 },
+        { x: 350, y: 600 },
+        { x: 700, y: 600 },
+        { x: 850, y: 700 }
+      ];
+      posicionesObjetos.forEach(pos => {
+        let obj = objetos.create(pos.x, pos.y, 'objeto').setScale(0.4); // Gorros más pequeños
+        obj.recogido = false;
+      });
+
+      // Colisiones
+      this.physics.add.overlap(player, globos, recogerGlobo, null, this);
+      this.physics.add.overlap(player, sombra, finalTriste, null, this);
+
+      // Teclado
+      cursors = this.input.keyboard.createCursorKeys();
+      teclaE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
+
+      // Texto
+      scoreText = this.add.text(16, 16, 'Globos: 0/5 | Objetos: 0/8', { fontSize: '24px', fill: '#fff' });
+      timerText = this.add.text(16, 50, 'Tiempo: 90', { fontSize: '24px', fill: '#fff' });
+
+      // Temporizador
+      this.time.addEvent({
+        delay: 1000,
+        callback: () => {
+          if (!gameOver) {
+            tiempoRestante--;
+            timerText.setText('Tiempo: ' + tiempoRestante);
+            if (tiempoRestante <= 0) {
+              finalTiempo(this);
+            }
+          }
+        },
+        loop: true
+      });
     }
-    exp.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
-  });
-});
 
-descCards.forEach(card=>{
-  card.addEventListener('click', ()=>{
-    if(!exp2.classList.contains('open')){
-      exp2.classList.add('open');
-      exp2.setAttribute('aria-pressed','true');
-      detailBox.classList.add('show');
+    function update() {
+      if (gameOver) return;
+
+      player.setVelocity(0);
+
+      if (cursors.left.isDown) {
+        player.setVelocityX(-160);
+      } else if (cursors.right.isDown) {
+        player.setVelocityX(160);
+      }
+
+      if (cursors.up.isDown) {
+        player.setVelocityY(-160);
+      } else if (cursors.down.isDown) {
+        player.setVelocityY(160);
+      }
+
+      // Recoger objetos manualmente con E
+      objetos.children.iterate(obj => {
+        if (!obj.recogido && Phaser.Math.Distance.Between(player.x, player.y, obj.x, obj.y) < 40) {
+          if (Phaser.Input.Keyboard.JustDown(teclaE)) {
+            obj.recogido = true;
+            obj.disableBody(true, true);
+            objetosRecogidos++;
+            actualizarTexto();
+          }
+        }
+      });
     }
-    const key = card.dataset.key;
-    const p = personajes[idx];
-    detailText.textContent = (p[key] ? p[key] : '') + " (más detalle)";
-  });
-});
 
-window.addEventListener('keydown', (e)=>{
-  if(e.key === 'ArrowLeft') prev.click();
-  if(e.key === 'ArrowRight') next.click();
-  if(e.key === 'Escape'){
-    [exp1,exp2].forEach(exp=> exp.classList.remove('open'));
-    detailBox.classList.remove('show');
-  }
-});
-
-
-const previewEl = document.getElementById('personPreview');
-const previewImg = document.getElementById('personPreviewImg');
-const previewBtns = document.querySelectorAll('.person-preview-btn');
-previewBtns.forEach(btn => {
-  btn.addEventListener('mouseenter', () => {
-    const src = btn.dataset.img;
-    if(src){ previewImg.src = src; previewEl.classList.add('visible'); previewEl.setAttribute('aria-hidden','false'); }
-  });
-  btn.addEventListener('mouseleave', () => {
-    previewEl.classList.remove('visible'); previewEl.setAttribute('aria-hidden','true'); previewImg.src = '';
-  });
-
-  btn.addEventListener('focus', () => { const src = btn.dataset.img; if(src){ previewImg.src = src; previewEl.classList.add('visible'); previewEl.setAttribute('aria-hidden','false'); } });
-  btn.addEventListener('blur', () => { previewEl.classList.remove('visible'); previewEl.setAttribute('aria-hidden','true'); previewImg.src = ''; });
-});
-
-// --- 'Saber más' button behaviour ---
-const moreBtn = document.getElementById('moreBtn');
-if(moreBtn){
-  moreBtn.addEventListener('click', () => {
-    alert('Próximamente');
-  });
-  // soportar activación por teclado (Enter / Space)
-  moreBtn.addEventListener('keydown', (e) => {
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); moreBtn.click(); }
-  });
-}
-
-// Character Carousel functionality
-const carousel = document.querySelector('.carousel-track');
-const carouselItems = document.querySelectorAll('.carousel-item');
-const carouselPrev = document.querySelector('.carousel-prev');
-const carouselNext = document.querySelector('.carousel-next');
-const itemWidth = 220; // width + gap
-
-function updateCarousel() {
-  carousel.style.transform = `translateX(${-idx * itemWidth}px)`;
-  carouselItems.forEach((item, i) => {
-    if(i === idx) {
-      item.classList.add('active');
-    } else {
-      item.classList.remove('active');
+    function recogerGlobo(player, globo) {
+      globo.disableBody(true, true);
+      globosRecogidos++;
+      actualizarTexto();
     }
-  });
-}
 
-carouselPrev.addEventListener('click', () => {
-  idx = (idx - 1 + personajes.length) % personajes.length;
-  updateUI();
-  updateCarousel();
-  scrollToCarousel();
-});
+    function actualizarTexto() {
+      scoreText.setText('Globos: ' + globosRecogidos + '/5 | Objetos: ' + objetosRecogidos + '/8');
 
-carouselNext.addEventListener('click', () => {
-  idx = (idx + 1) % personajes.length;
-  updateUI();
-  updateCarousel();
-  scrollToCarousel();
-});
+      // Final feliz
+      if (globosRecogidos === 5 && objetosRecogidos === 8) {
+        scoreText.setText("🎉 Final Feliz: 4 niños fueron a la fiesta 🎉");
+        gameOver = true;
+        // Espera un frame antes de pausar la escena para que el texto se muestre
+        setTimeout(() => {
+          // 'this' no está disponible aquí, así que pausamos la escena globalmente
+          game.scene.scenes[0].scene.pause();
+        }, 100);
+      }
+    }
 
-carouselItems.forEach((item, i) => {
-  item.addEventListener('click', () => {
-    idx = i;
-    updateUI();
-    updateCarousel();
-    scrollToCarousel();
-  });
-});
+    function finalTiempo(scene) {
+      gameOver = true;
+      scene.scene.pause();
+      if (objetosRecogidos < 8) {
+        scoreText.setText("😢 Nadie vino a la fiesta");
+      } else if (globosRecogidos >= 5) {
+        scoreText.setText("🎈 Final Medio: hiciste la fiesta solo");
+      }
+    }
 
-function scrollToCarousel() {
-  document.getElementById('characterCarousel').scrollIntoView({ 
-    behavior: 'smooth',
-    block: 'center'
-  });
-}
-
-// Manejador del botón de selección de personaje
-const selectCharacterBtn = document.getElementById('selectCharacterBtn');
-selectCharacterBtn.addEventListener('click', () => {
-  const personajeSeleccionado = personajes[idx];
-  alert(`Seleccionaste a ${personajeSeleccionado.nombre}`);
-});
-
-// Initialize UI and carousel
-updateUI(false);
-updateCarousel();
-const bgAudio = document.getElementById('bgAudio');
-const toggleSound = document.getElementById('toggleSound');
-
-// Inicia el sonido de fondo cuando el usuario interactúa por primera vez
-function iniciarAudioFondo() {
-  bgAudio.volume = 0.4; // volumen moderado
-  bgAudio.play().catch(err => console.log("Reproducción bloqueada:", err));
-  document.removeEventListener('click', iniciarAudioFondo);
-  document.removeEventListener('keydown', iniciarAudioFondo);
-  toggleSound.textContent = '🔈'; // Cambia icono cuando empieza
-}
-
-document.addEventListener('click', iniciarAudioFondo);
-document.addEventListener('keydown', iniciarAudioFondo);
-
-// Botón de control de sonido
-toggleSound.addEventListener('click', () => {
-  if (bgAudio.paused) {
-    bgAudio.play();
-    toggleSound.textContent = '🔈';
-  } else {
-    bgAudio.pause();
-    toggleSound.textContent = '🔇';
-  }
-});
-</script>
+    function finalTriste(player, sombra) {
+      gameOver = true;
+      this.scene.pause();
+      scoreText.setText("😭 La sombra atrapó a Milan");
+    }
+  </script>
 </body>
 </html>
